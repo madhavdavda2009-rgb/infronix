@@ -18,9 +18,6 @@ export async function POST(request) {
       seoGoals,
       seoLocation,
       seoBusinessDetails,
-      automationDescription,
-      automationPlatforms,
-      existingAutomationTools,
       budget,
       timeline,
       fullName,
@@ -51,9 +48,6 @@ export async function POST(request) {
       seoGoals && seoGoals.length > 0 ? `SEO Goals: ${seoGoals.join(', ')}` : '',
       seoLocation ? `Target Location: ${seoLocation}` : '',
       seoBusinessDetails ? `Business Info: ${seoBusinessDetails}` : '',
-      automationDescription ? `Automation Needed: ${automationDescription}` : '',
-      automationPlatforms && automationPlatforms.length > 0 ? `Platforms: ${automationPlatforms.join(', ')}` : '',
-      existingAutomationTools ? `Existing Tools: ${existingAutomationTools}` : '',
       additionalNotes ? `Notes: ${additionalNotes}` : ''
     ].filter(Boolean).join('\n\n');
 

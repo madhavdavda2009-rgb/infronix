@@ -968,8 +968,7 @@ async function initializeSchema() {
         INSERT INTO founder_os_blog_categories (name, slug, description, display_order) VALUES 
         ('Web Development', 'web-development', 'Modern web design, development architectures, frameworks, and digital performance.', 1),
         ('Local SEO', 'local-seo', 'Google Maps optimization, local search visibility, and localized growth strategies.', 2),
-        ('AI Automation', 'ai-automation', 'AI chatbots, automated inquiry workflows, and business process automation.', 3),
-        ('Digital Marketing', 'digital-marketing', 'Growth strategies, paid advertising, and high-converting funnel optimizations.', 4)
+        ('Digital Marketing', 'digital-marketing', 'Growth strategies, paid advertising, and high-converting funnel optimizations.', 3)
         ON CONFLICT (slug) DO NOTHING
       `);
     }
