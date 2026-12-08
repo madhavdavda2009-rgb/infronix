@@ -41,9 +41,6 @@ export default function NotFound() {
         <div className="grid lg:grid-cols-[1.1fr_1fr] gap-12 lg:gap-16 items-center">
           {/* Left: message */}
           <div className="text-center lg:text-left">
-            <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-primary mb-4">
-              <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" /> Error 404
-            </span>
 
             {/* 4 📍 4 */}
             <div aria-hidden="true" className="flex items-center justify-center lg:justify-start gap-1 sm:gap-2 font-heading font-bold text-on-surface leading-none text-[6.5rem] sm:text-[9rem] select-none">
