@@ -2,7 +2,10 @@ import Link from 'next/link';
 import ServicePricing from '@/components/ServicePricing';
 import Breadcrumb from '@/components/Breadcrumb';
 import ServiceDetails from '@/components/ServiceDetails';
+import ServiceTrust from '@/components/ServiceTrust';
 import { enquiryHref, getService } from '@/lib/services';
+
+const SPEND_LABELS = { 'influencer-marketing': 'Creator fees', 'google-ads': 'Ad spend', 'meta-ads': 'Ad spend', 'chatgpt-ads': 'Ad spend', 'performance-marketing': 'Ad spend' };
 
 export default function ServiceLanding({ slug }) {
   const service = getService(slug);
@@ -34,6 +37,7 @@ export default function ServiceLanding({ slug }) {
         <p className="mt-6 text-sm text-text-light">Your proposal defines the deliverables, access requirements, costs and support included in the agreed scope.</p>
       </div>
     </section>
+    <ServiceTrust spendLabel={SPEND_LABELS[slug] || 'Domain, hosting and any ad spend'} />
     <ServiceDetails slug={slug} />
   </main>;
 }
