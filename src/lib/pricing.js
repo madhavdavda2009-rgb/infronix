@@ -1,5 +1,5 @@
 // Public website pricing. Edit prices here; the /pricing page reads everything from this file.
-// Monthly marketing packages (ads, social media, SEO, ChatGPT Ads) are below; the chatbot reads them too.
+// Monthly marketing packages (ads, social media, SEO, ChatGPT Ads) are below.
 
 export const WEBSITE_PACKAGES = [
   {

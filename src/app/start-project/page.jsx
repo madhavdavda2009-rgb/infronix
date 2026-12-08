@@ -3,7 +3,7 @@ import { useState, useEffect, useRef, useMemo, useCallback } from 'react';
 import { motion } from 'framer-motion';
 import {
   ArrowRight, ArrowLeft, CheckCircle, WarningCircle, Globe, MagnifyingGlass, GoogleLogo, MetaLogo,
-  OpenAiLogo, ChatsCircle, Question, Minus, Plus, PencilSimple, WhatsappLogo, Phone, EnvelopeSimple, Check
+  OpenAiLogo, ChatsCircle, UsersThree, Question, Minus, Plus, PencilSimple, WhatsappLogo, Phone, EnvelopeSimple, Check
 } from "@phosphor-icons/react";
 import { services } from '@/lib/services';
 import { WEBSITE_PACKAGES, QUOTE_ADDONS, PACKAGE_PAGES, EXTRA_PAGE_PRICE, estimateWebsiteQuote, formatInr } from '@/lib/pricing';
@@ -25,8 +25,12 @@ const SERVICE_OPTIONS = [
   { id: 'Meta Ads', label: 'Facebook & Instagram Ads', desc: 'Reach the right audience', icon: MetaLogo },
   { id: 'ChatGPT Ads', label: 'ChatGPT Ads', desc: 'Sponsored spots inside ChatGPT', icon: OpenAiLogo },
   { id: 'Social Media Marketing', label: 'Social media management', desc: 'Posts, reels and content', icon: ChatsCircle },
+  { id: 'Influencer Marketing', label: 'Influencer collaborations', desc: 'Instagram and Facebook creators', icon: UsersThree },
   { id: 'Not sure', label: "I'm not sure yet", desc: 'Help me choose the right thing', icon: Question },
 ];
+const INFLUENCER_GOALS = ['Brand awareness', 'Sales or orders', 'Footfall to store or cafe', 'Product or event launch', 'Not sure yet'];
+const INFLUENCER_PLATFORMS = ['Instagram', 'Facebook', 'Both'];
+const CREATOR_TYPES = ['Food', 'Fashion & beauty', 'Lifestyle', 'Fitness & health', 'Tech & gadgets', 'Travel', 'Parenting & family', 'Local Ahmedabad creators', 'Not sure – suggest'];
 const AD_SERVICES = ['Google Ads', 'Meta Ads', 'ChatGPT Ads', 'Social Media Marketing'];
 const DRAFT_KEY = 'infronixweb_quote_draft';
 
@@ -36,6 +40,9 @@ const EMPTY_ANSWERS = {
   addons: [],
   extraPages: 0,
   adBudget: '',
+  influencerGoal: '',
+  influencerPlatform: '',
+  creatorTypes: [],
   websiteUrl: '',
   noWebsite: false,
   projectDescription: '',
@@ -52,10 +59,12 @@ const INPUT_CLASS = "w-full bg-surface-container-lowest text-on-surface font-bod
 function buildSteps(a) {
   const wantsWebsite = a.services.includes('Website Development');
   const wantsAds = a.services.some(s => AD_SERVICES.includes(s));
+  const wantsInfluencer = a.services.includes('Influencer Marketing');
   return [
     'services',
     ...(wantsWebsite ? ['package', 'addons'] : []),
     ...(wantsAds ? ['adBudget'] : []),
+    ...(wantsInfluencer ? ['influencer'] : []),
     'website',
     'project',
     'timeline',
@@ -163,6 +172,10 @@ export default function StartProjectPage() {
       case 'services': return a.services.length ? '' : 'Pick at least one option.';
       case 'package': return a.packageId ? '' : 'Choose a package, or pick "Not sure".';
       case 'adBudget': return a.adBudget ? '' : 'Choose a rough monthly budget.';
+      case 'influencer':
+        if (!a.influencerGoal) return 'Choose the main goal of the campaign.';
+        if (!a.influencerPlatform) return 'Choose Instagram, Facebook or both.';
+        return a.creatorTypes?.length ? '' : 'Pick at least one type of creator.';
       case 'website': return a.noWebsite || !a.websiteUrl.trim() || /^(https?:\/\/)?[\w-]+(\.[\w-]+)+/i.test(a.websiteUrl.trim()) ? '' : 'That doesn’t look like a website address.';
       case 'project': return a.projectDescription.trim().length >= 10 ? '' : 'A line or two helps us prepare – at least a few words.';
       case 'timeline': return a.timeline ? '' : 'Choose when you’d like to start.';
@@ -222,6 +235,7 @@ export default function StartProjectPage() {
       answers.extraPages ? `Extra pages: ${answers.extraPages}` : '',
       estimateText ? `Website estimate shown: ${estimateText}` : '',
       answers.adBudget ? `Monthly ad budget: ${answers.adBudget}` : '',
+      steps.includes('influencer') ? `Influencer campaign – goal: ${answers.influencerGoal}; platform: ${answers.influencerPlatform}; creator type: ${(answers.creatorTypes || []).join(', ')}` : '',
       `Preferred contact: ${answers.contactMethod}`,
     ].filter(Boolean).join('\n');
 
@@ -315,6 +329,7 @@ export default function StartProjectPage() {
     services: { title: 'What can we help you with?', hint: 'Pick everything that applies.' },
     package: { title: 'Which website package fits best?', hint: 'You can change this later – it just gives us a starting point.' },
     addons: { title: 'Anything extra you’d like?', hint: 'Optional. Skip if you’re not sure yet.' },
+    influencer: { title: 'Tell us about your influencer campaign.', hint: 'Creator fees depend on what you choose here – we’ll share suitable creators and their costs on the call.' },
     adBudget: { title: 'Roughly how much would you like to spend on ads each month?', hint: 'This is your ad budget paid to Google, Meta or ChatGPT – our fee is quoted separately after a call.' },
     website: { title: 'Do you have a website right now?', hint: 'Share the link so we can take a look before we talk.' },
     project: { title: 'Tell us a little about your business.', hint: 'What do you do, and what should this project achieve? A few lines is perfect.' },
@@ -331,6 +346,7 @@ export default function StartProjectPage() {
     selectedPackage || answers.packageId === 'unsure' ? ['package', 'Package', selectedPackage ? `${selectedPackage.name} – ${formatInr(selectedPackage.price)}${selectedPackage.priceNote === 'starting' ? '+' : ''}` : 'Not sure – please suggest'] : null,
     steps.includes('addons') ? ['addons', 'Extras', [...addonLabels, answers.extraPages ? `${answers.extraPages} extra page${answers.extraPages > 1 ? 's' : ''}` : ''].filter(Boolean).join(', ') || 'None'] : null,
     answers.adBudget ? ['adBudget', 'Monthly ad budget', answers.adBudget] : null,
+    steps.includes('influencer') ? ['influencer', 'Influencer campaign', `${answers.influencerGoal} · ${answers.influencerPlatform} · ${(answers.creatorTypes || []).join(', ')}`] : null,
     ['website', 'Current website', answers.noWebsite || !answers.websiteUrl ? 'No website yet' : answers.websiteUrl],
     ['project', 'About the project', answers.projectDescription],
     ['timeline', 'Start', answers.timeline],
@@ -484,6 +500,46 @@ export default function StartProjectPage() {
                   <div className="space-y-2.5">
                     {AD_BUDGETS.map(b => (
                       <ChoiceCard key={b} label={b} desc={b === 'Not decided yet' ? 'We’ll suggest a sensible test budget' : 'per month'} selected={answers.adBudget === b} onClick={() => chooseAndAdvance({ adBudget: b })} />
+                    ))}
+                  </div>
+                )}
+
+                {step === 'influencer' && (
+                  <div className="space-y-6">
+                    {[
+                      { key: 'influencerGoal', label: 'Main goal', options: INFLUENCER_GOALS },
+                      { key: 'influencerPlatform', label: 'Platform', options: INFLUENCER_PLATFORMS },
+                      { key: 'creatorTypes', label: 'Type of creator', note: 'Pick all that fit', options: CREATOR_TYPES, multi: true },
+                    ].map(group => (
+                      <fieldset key={group.key}>
+                        <legend className="text-sm font-semibold text-on-surface mb-2.5">{group.label}{group.note && <span className="font-normal text-text-light"> · {group.note}</span>}</legend>
+                        <div className="flex flex-wrap gap-2">
+                          {group.options.map(opt => {
+                            const selected = group.multi ? (answers.creatorTypes || []).includes(opt) : answers[group.key] === opt;
+                            return (
+                              <button
+                                key={opt}
+                                type="button"
+                                aria-pressed={selected}
+                                onClick={() => {
+                                  setErrorMsg('');
+                                  setAnswers(a => {
+                                    if (!group.multi) return { ...a, [group.key]: opt };
+                                    const types = a.creatorTypes || [];
+                                    const has = types.includes(opt);
+                                    const rest = types.filter(t => t !== opt && t !== 'Not sure – suggest');
+                                    if (opt === 'Not sure – suggest') return { ...a, creatorTypes: has ? [] : [opt] };
+                                    return { ...a, creatorTypes: has ? rest : [...rest, opt] };
+                                  });
+                                }}
+                                className={`px-4 py-2.5 rounded-xl border text-sm font-semibold transition-all cursor-pointer ${selected ? 'border-primary bg-primary/[0.06] text-primary ring-2 ring-primary/20' : 'border-outline text-on-surface hover:border-primary/40'}`}
+                              >
+                                {opt}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </fieldset>
                     ))}
                   </div>
                 )}

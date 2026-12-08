@@ -89,6 +89,7 @@ export default function Footer() {
               <li><Link href="/web-development" className="text-slate-300 hover:text-white transition-colors">Web Development</Link></li>
               <li><Link href="/seo" className="text-slate-300 hover:text-white transition-colors">SEO Optimization</Link></li>
               <li><Link href="/digital-marketing" className="text-slate-300 hover:text-white transition-colors">Digital Marketing</Link></li>
+              <li><Link href="/influencer-marketing" className="text-slate-300 hover:text-white transition-colors">Influencer Marketing</Link></li>
               <li><Link href="/seo/local-seo-services-ahmedabad" className="text-slate-300 hover:text-white transition-colors">Local SEO</Link></li>
               <li><Link href="/web-development/ecommerce-website-development-ahmedabad" className="text-slate-300 hover:text-white transition-colors">E-commerce Websites</Link></li>
               <li><Link href="/digital-marketing-for-manufacturers" className="text-slate-300 hover:text-white transition-colors">For Manufacturers</Link></li>
@@ -123,11 +124,6 @@ export default function Footer() {
               <li>
                 <a href="tel:+916355792936" className="text-slate-300 hover:text-white transition-colors block">
                   +91 63557 92936
-                </a>
-              </li>
-              <li>
-                <a href="tel:+919106291540" className="text-slate-300 hover:text-white transition-colors block">
-                  +91 91062 91540
                 </a>
               </li>
               <li className="text-xs text-slate-300 font-medium">

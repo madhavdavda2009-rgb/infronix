@@ -3,7 +3,7 @@ import { X, ArrowUpRight } from "@phosphor-icons/react";
 import { useState } from 'react';
 import { usePathname } from 'next/navigation';
 
-const WHATSAPP_NUMBER = '919106291540';
+const WHATSAPP_NUMBER = '916355792936';
 
 const quickTopics = [
   { label: '🌐 Website Development', text: 'Hi InfronixWeb! I would like to inquire about Website Development for my business.' },

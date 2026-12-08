@@ -30,6 +30,7 @@ export async function GET() {
     link('Google Ads', '/google-ads', 'Search campaign planning and management.'),
     link('Meta Ads', '/meta-ads', 'Facebook and Instagram advertising.'),
     link('ChatGPT Ads', '/chatgpt-ads', 'Sponsored placements inside ChatGPT conversations.'),
+    link('Influencer Marketing', '/influencer-marketing', 'Creator shortlisting, collaborations and campaign reporting on Instagram and Facebook.'),
     link('Social Media Marketing', '/digital-marketing/social-media-marketing', 'Content planning and social media management.'),
     link('Paid Advertising', '/digital-marketing/paid-advertising', 'Advertising channels, budgets and reporting.'),
     link('Performance Marketing', '/performance-marketing', 'Campaigns evaluated through enquiries and business outcomes.'),
@@ -55,7 +56,7 @@ export async function GET() {
   } catch {
     // Keep the business overview available during a temporary database outage.
   }
-  sections.push('', '## Contact', 'Email: support@infronixweb.in', 'Phone: +91 63557 92936; +91 91062 91540', 'Based in Sanand, Ahmedabad, Gujarat, India.', '');
+  sections.push('', '## Contact', 'Email: support@infronixweb.in', 'Phone: +91 63557 92936', 'Based in Sanand, Ahmedabad, Gujarat, India.', '');
   return new Response(sections.join('\n'), { headers: {
     'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store',
   } });

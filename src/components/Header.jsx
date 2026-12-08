@@ -128,9 +128,6 @@ export default function Header() {
               <a href="tel:+916355792936" className="flex items-center gap-2 hover:text-primary transition-colors">
                 <Phone size={14} weight="bold" /> +91 6355 792 936
               </a>
-              <a href="tel:+919106291540" className="flex items-center gap-2 hover:text-primary transition-colors">
-                <Phone size={14} weight="bold" /> +91 91062 91540
-              </a>
               <span className="flex items-center gap-2">
                 <MapPin size={14} weight="bold" /> Ahmedabad, Gujarat
               </span>

@@ -10,6 +10,7 @@ const ROUTE_LABELS = {
   'google-ads': 'Google Ads',
   'meta-ads': 'Meta Ads',
   'chatgpt-ads': 'ChatGPT Ads',
+  'influencer-marketing': 'Influencer Marketing',
   'pricing': 'Pricing',
   'performance-marketing': 'Performance Marketing',
   'seo': 'SEO Optimization',
